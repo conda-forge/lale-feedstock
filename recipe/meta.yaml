@@ -1,5 +1,5 @@
 {% set name = "lale" %}
-{% set version = "0.9.6" %}
+{% set version = "0.10.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/lale-{{ version }}.tar.gz
-  sha256: d02ba86d548a8d2924932581fada356013db1e835cc50f6e154be721b6d88b71
+  sha256: dc65da5663c437db510e4f91cd43c0ebec039908fda1ceef2c6f7c01ba65f112
 
 build:
   noarch: python
@@ -18,7 +18,7 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools
+    - setuptools >=61.0
   run:
     - python >={{ python_min }}
     - numpy
@@ -28,7 +28,7 @@ requirements:
     - hyperopt >=0.2,<0.4
     - jsonschema <=5
     - jsonsubschema >=0.0.6
-    - scikit-learn >=1.0.0,<1.8.0
+    - scikit-learn >=1.0.0,<1.11.0
     - scipy
     - pandas
     - packaging
@@ -38,6 +38,9 @@ requirements:
 test:
   imports:
     - lale
+    - lale.lib.lale
+    - lale.lib.rasl
+    - lale.lib.sklearn
   commands:
     - pip check
   requires:
